@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Andy Kuntjoro #27</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231E73FF' stroke='%23F5C542' stroke-width='4'/%3E%3Cpath d='M10 24C26 18 42 24 54 16M8 40C24 32 42 38 56 30M26 4C20 22 26 44 18 58' stroke='%23FFFFFF' stroke-width='3.5' fill='none'/%3E%3C/svg%3E" />
+  <meta name="description" content="Kartu ucapan ulang tahun interaktif bertema jersey voli biru untuk Andy Kuntjoro #27." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="jersey-backdrop" aria-hidden="true"></div>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!--
+    AUDIO LATAR PLACEHOLDER:
+    Unduh/konversi audio dari link TikTok referensi:
+    https://vt.tiktok.com/ZSGoB9whH/
+    lalu simpan sebagai "assets/music.mp3" agar otomatis diputar oleh pemutar ini.
+    (Jika file belum ada, pemutar otomatis memakai melodi lembut bawaan.)
+  -->
+  <audio id="bgMusic" loop preload="none">
+    <source src="assets/music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="set-indicator" aria-label="Progres halaman">
+      <span id="setLabel" class="set-label">SET 01 / 05</span>
+      <div class="set-dots" aria-hidden="true">
+        <span class="set-dot active"></span>
+        <span class="set-dot"></span>
+        <span class="set-dot"></span>
+        <span class="set-dot"></span>
+        <span class="set-dot"></span>
+      </div>
+    </div>
+
+    <div id="audioWrap" class="audio-wrap">
+      <a class="audio-pill" href="https://vt.tiktok.com/ZSGoB9whH/" target="_blank" rel="noopener" title="Referensi audio TikTok">
+        <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>Audio</span>
+      </a>
+      <button id="audioBtn" class="audio-btn" type="button" aria-label="Putar musik latar" title="Putar / Jeda musik latar">
+        <!-- Muted / paused icon -->
+        <svg id="iconMuted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <!-- Playing icon -->
+        <svg id="iconPlaying" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="audioToast" class="audio-toast" role="status" aria-live="polite"></div>
+
+  <!-- Main Single-Page Stage -->
+  <main class="stage">
+    <!-- ========== HALAMAN 1: PILIH KARAKTER ========== -->
+    <section id="step-1" class="screen active" aria-labelledby="title-step-1">
+      <div class="section-header">
+        <h1 id="title-step-1" class="title-jersey">PILIH <span class="accent-gold">PEMAINMU</span></h1>
+        <p class="subtitle">Tap salah satu pemain voli di bawah untuk memulai pertandingan spesial hari ini.</p>
+      </div>
+
+      <div class="char-grid" role="group" aria-label="Pilihan karakter pemain voli">
+        <button class="char-card" type="button" data-player="spiker" id="charSpiker">
+          <span class="char-check" aria-hidden="true">✓</span>
+          <div class="char-img-wrap">
+            <img src="assets/player_spiker.jpg" alt="Karakter anime pemain voli Outside Spiker" />
+          </div>
+          <div class="char-meta">
+            <span class="char-role">Spiker</span>
+            <span class="char-tag">Ace Strike</span>
+          </div>
+        </button>
+
+        <button class="char-card" type="button" data-player="setter" id="charSetter">
+          <span class="char-check" aria-hidden="true">✓</span>
+          <div class="char-img-wrap">
+            <img src="assets/player_setter.jpg" alt="Karakter anime pemain voli Setter" />
+          </div>
+          <div class="char-meta">
+            <span class="char-role">Setter</span>
+            <span class="char-tag">Playmaker</span>
+          </div>
+        </button>
+
+        <button class="char-card" type="button" data-player="libero" id="charLibero">
+          <span class="char-check" aria-hidden="true">✓</span>
+          <div class="char-img-wrap">
+            <img src="assets/player_libero.jpg" alt="Karakter anime pemain voli All-Rounder" />
+          </div>
+          <div class="char-meta">
+            <span class="char-role">Libero</span>
+            <span class="char-tag">Guardian</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Jersey Card Reveal -->
+      <div id="jerseyReveal" class="jersey-reveal hidden" aria-live="polite">
+        <div class="jersey-row">
+          <div class="jersey-avatar">
+            <img id="jerseyImg" src="assets/player_spiker.jpg" alt="Avatar pemain terpilih" />
+          </div>
+          <div class="jersey-info">
+            <div class="jersey-team">OFFICIAL BIRTHDAY JERSEY</div>
+            <div class="jersey-name">Andy Kuntjoro</div>
+            <div id="jerseyRole" class="jersey-pos">Outside Spiker • Ace Strike</div>
+          </div>
+          <div class="jersey-num" aria-label="Nomor punggung 27">#27</div>
+        </div>
+        <button id="toStep2Btn" class="btn btn-gold" type="button">
+          Lanjut <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========== HALAMAN 2: GAME TEBAK KARTU ========== -->
+    <section id="step-2" class="screen" aria-labelledby="title-step-2">
+      <div class="section-header">
+        <h2 id="title-step-2" class="title-jersey">TEBAK <span class="accent-gold">KARTUNYA</span></h2>
+        <p class="subtitle">Coba tebak kartu mana yang beruntung!</p>
+      </div>
+
+      <div class="cards-row" role="group" aria-label="Tiga kartu misteri">
+        <button class="flip-card" type="button" id="card0" aria-label="Buka kartu nomor 1">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-back">
+              <svg class="card-back-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <circle cx="32" cy="32" r="26" fill="#1E73FF" stroke="#F5C542" stroke-width="2.5"/>
+                <path d="M12 22 C24 18, 40 24, 52 16" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M8 38 C22 30, 42 36, 56 28" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M26 7 C20 22, 26 42, 18 55" stroke="#F5C542" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M40 8 C36 24, 42 42, 34 57" stroke="#F8FAFC" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <span class="card-back-num">01</span>
+            </div>
+            <div class="flip-face flip-front"></div>
+          </div>
+        </button>
+
+        <button class="flip-card" type="button" id="card1" aria-label="Buka kartu nomor 2">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-back">
+              <svg class="card-back-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <circle cx="32" cy="32" r="26" fill="#1E73FF" stroke="#F5C542" stroke-width="2.5"/>
+                <path d="M12 22 C24 18, 40 24, 52 16" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M8 38 C22 30, 42 36, 56 28" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M26 7 C20 22, 26 42, 18 55" stroke="#F5C542" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M40 8 C36 24, 42 42, 34 57" stroke="#F8FAFC" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <span class="card-back-num">02</span>
+            </div>
+            <div class="flip-face flip-front"></div>
+          </div>
+        </button>
+
+        <button class="flip-card" type="button" id="card2" aria-label="Buka kartu nomor 3">
+          <div class="flip-card-inner">
+            <div class="flip-face flip-back">
+              <svg class="card-back-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <circle cx="32" cy="32" r="26" fill="#1E73FF" stroke="#F5C542" stroke-width="2.5"/>
+                <path d="M12 22 C24 18, 40 24, 52 16" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M8 38 C22 30, 42 36, 56 28" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M26 7 C20 22, 26 42, 18 55" stroke="#F5C542" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M40 8 C36 24, 42 42, 34 57" stroke="#F8FAFC" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <span class="card-back-num">03</span>
+            </div>
+            <div class="flip-face flip-front"></div>
+          </div>
+        </button>
+      </div>
+
+      <div id="guessFeedback" class="guess-feedback" role="status" aria-live="polite"></div>
+
+      <div class="step-actions">
+        <button id="toStep3Btn" class="btn btn-gold hidden" type="button">
+          Next <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========== HALAMAN 3: AMPLOP & SURAT ========== -->
+    <section id="step-3" class="screen" aria-labelledby="title-step-3">
+      <div class="section-header">
+        <h2 id="title-step-3" class="title-jersey">ADA <span class="accent-gold">PESAN</span> BUATMU</h2>
+        <p class="subtitle">Tap amplop bersegel #27 di bawah ini untuk membuka suratnya.</p>
+      </div>
+
+      <div class="envelope-stage">
+        <button id="envelopeBtn" class="envelope-btn" type="button" aria-label="Buka amplop surat ulang tahun">
+          <div class="env-body">
+            <div class="env-letter-peek" aria-hidden="true">
+              <span>HBD BANG!!</span>
+              <div class="env-line"></div>
+              <div class="env-line"></div>
+              <div class="env-line short"></div>
+            </div>
+            <div class="env-pocket" aria-hidden="true"></div>
+            <div class="env-flap-right" aria-hidden="true"></div>
+            <div class="env-top-flap" aria-hidden="true"></div>
+            <div class="env-seal" aria-hidden="true">27</div>
+          </div>
+        </button>
+        <p class="subtitle" style="margin-top:0;font-size:0.9rem;">Klik amplop untuk membaca</p>
+      </div>
+    </section>
+
+    <!-- ========== HALAMAN 4: MINI-GAME VOLI ========== -->
+    <section id="step-4" class="screen" aria-labelledby="title-step-4">
+      <div class="section-header" style="margin-bottom:16px;">
+        <h2 id="title-step-4" class="title-jersey">MATCH <span class="accent-gold">POINT!</span></h2>
+        <p class="subtitle">Tap bola voli yang jatuh sebelum menyentuh lantai. Capai skor 5!</p>
+      </div>
+
+      <div class="game-hud">
+        <span id="scoreText" class="hud-score">SKOR: 0 / 5</span>
+        <div class="hud-balls" aria-hidden="true">
+          <span class="hud-ball"></span>
+          <span class="hud-ball"></span>
+          <span class="hud-ball"></span>
+          <span class="hud-ball"></span>
+          <span class="hud-ball"></span>
+        </div>
+      </div>
+
+      <div id="court" class="court" role="application" aria-label="Arena mini-game bola voli">
+        <div class="court-net" aria-hidden="true"></div>
+        <div class="court-floor-line" aria-hidden="true"></div>
+        <div id="gameToast" class="game-toast" role="status" aria-live="polite"></div>
+
+        <div id="ballShadow" class="ball-shadow hidden" aria-hidden="true"></div>
+
+        <button id="volleyball" class="volleyball hidden" type="button" aria-label="Tap bola voli">
+          <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="ballGrad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="72%" stop-color="#EAF2FF"/>
+                <stop offset="100%" stop-color="#B9D0F2"/>
+              </radialGradient>
+            </defs>
+            <circle cx="40" cy="40" r="36" fill="url(#ballGrad)" stroke="#0B1C36" stroke-width="2.5"/>
+            <path d="M12 28 C28 18, 52 24, 68 18" stroke="#1E73FF" stroke-width="8" stroke-linecap="round"/>
+            <path d="M8 44 C26 36, 54 44, 72 34" stroke="#F5C542" stroke-width="7.5" stroke-linecap="round"/>
+            <path d="M30 6 C24 28, 30 52, 22 72" stroke="#1E73FF" stroke-width="4" stroke-linecap="round"/>
+            <path d="M50 8 C46 28, 52 52, 44 74" stroke="#0B1C36" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <div id="courtPlayer" class="court-player">
+          <div class="court-player-frame">
+            <img id="courtPlayerImg" src="assets/player_spiker.jpg" alt="Pemain voli pilihanmu" />
+          </div>
+          <span class="court-player-tag">ANDY #27</span>
+        </div>
+
+        <div id="courtOverlay" class="court-overlay">
+          <h3>Siap Passing, Bang Andy?</h3>
+          <p>Tap bola voli 5 kali biar nggak jatuh ke lapangan untuk membuka kejutan terakhir!</p>
+          <button id="startGameBtn" class="btn btn-gold" type="button">Mulai Main</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== HALAMAN 5: KUE ULANG TAHUN & PENUTUP ========== -->
+    <section id="step-5" class="screen" aria-labelledby="title-step-5">
+      <div class="section-header" style="margin-bottom:10px;">
+        <h2 id="title-step-5" class="title-jersey">HAPPY <span class="accent-gold">BIRTHDAY</span> #27</h2>
+        <p id="cakeHint" class="subtitle">Klik tombol di bawah atau langsung tap lilinnya!</p>
+      </div>
+
+      <div class="cake-stage">
+        <button id="cakeBtn" class="cake-interactive" type="button" aria-label="Tiup lilin kue ulang tahun">
+          <div class="cake-glow" aria-hidden="true"></div>
+          <div class="smoke-container" aria-hidden="true">
+            <span class="smoke-puff" style="--drift: 16px;"></span>
+            <span class="smoke-puff" style="--drift: -18px;"></span>
+            <span class="smoke-puff" style="--drift: 8px;"></span>
+          </div>
+
+          <svg class="cake-svg" viewBox="0 0 260 250" fill="none" aria-hidden="true">
+            <!-- Plate -->
+            <ellipse cx="130" cy="226" rx="108" ry="16" fill="#0E274D" stroke="#F5C542" stroke-width="2.5"/>
+            <ellipse cx="130" cy="222" rx="92" ry="10" fill="#F8FAFC"/>
+
+            <!-- Bottom cake tier -->
+            <rect x="46" y="152" width="168" height="68" rx="12" fill="#153B75"/>
+            <rect x="46" y="182" width="168" height="10" fill="#1E73FF"/>
+            <rect x="46" y="192" width="168" height="4" fill="#F5C542"/>
+            <!-- Frosting drips bottom tier -->
+            <path d="M46 160 Q60 176 74 162 Q88 180 104 162 Q120 178 134 162 Q150 180 166 162 Q182 178 198 162 Q208 172 214 160 L214 152 Q214 146 206 146 L54 146 Q46 146 46 152 Z" fill="#F8FAFC"/>
+            <!-- Gold pearls -->
+            <circle cx="64" cy="208" r="4" fill="#F5C542"/>
+            <circle cx="86" cy="208" r="4" fill="#F5C542"/>
+            <circle cx="108" cy="208" r="4" fill="#F5C542"/>
+            <circle cx="130" cy="208" r="4" fill="#F5C542"/>
+            <circle cx="152" cy="208" r="4" fill="#F5C542"/>
+            <circle cx="174" cy="208" r="4" fill="#F5C542"/>
+            <circle cx="196" cy="208" r="4" fill="#F5C542"/>
+
+            <!-- Top cake tier -->
+            <rect x="74" y="96" width="112" height="54" rx="10" fill="#1E73FF"/>
+            <path d="M74 106 Q88 122 102 106 Q116 124 130 106 Q144 124 158 106 Q172 122 186 106 L186 96 Q186 90 178 90 L82 90 Q74 90 74 96 Z" fill="#F8FAFC"/>
+            <!-- #27 badge on top tier -->
+            <rect x="108" y="119" width="44" height="22" rx="11" fill="#0B1C36" stroke="#F5C542" stroke-width="1.8"/>
+            <text x="130" y="135" text-anchor="middle" fill="#F5C542" font-family="Oswald, Arial, sans-serif" font-weight="800" font-size="13" letter-spacing="1">#27</text>
+
+            <!-- Candle -->
+            <rect x="122" y="50" width="16" height="44" rx="4" fill="#F8FAFC"/>
+            <path d="M122 60 L138 54 M122 72 L138 66 M122 84 L138 78" stroke="#1E73FF" stroke-width="3.5"/>
+            <!-- Wick -->
+            <line x1="130" y1="50" x2="130" y2="41" stroke="#0B1C36" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- Flame -->
+            <g class="flame-group">
+              <path d="M130 12 C142 26, 141 40, 130 43 C119 40, 118 26, 130 12 Z" fill="#FF9F1C"/>
+              <path d="M130 20 C136 29, 136 38, 130 40 C124 38, 124 29, 130 20 Z" fill="#FFE66D"/>
+              <ellipse cx="130" cy="36" rx="3.5" ry="4" fill="#FFFFFF"/>
+            </g>
+          </svg>
+        </button>
+
+        <button id="blowCandleBtn" class="btn btn-gold" type="button">Tiup Lilin 🎉</button>
+
+        <div id="closingMessage" class="closing-message" aria-live="polite">
+          <div class="closing-pantun">
+            dua tiga buah manggis,<br />
+            <span class="highlight">hbd maniezzz</span>
+          </div>
+          <p class="closing-sub">Sehat selalu, bahagia terus, Andy Kuntjoro #27! 🤍</p>
+        </div>
+
+        <div id="closingActions" class="step-actions hidden">
+          <button id="replayConfettiBtn" class="btn btn-primary" type="button">Confetti Lagi ✨</button>
+          <button id="restartBtn" class="btn btn-ghost" type="button">Ulangi dari Awal</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pop-up Modal Surat (Halaman 3) -->
+  <div id="letterModalOverlay" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="letterHeading">
+    <article class="letter-modal">
+      <button id="letterCloseBtn" class="letter-close" type="button" aria-label="Tutup surat">×</button>
+      <h3 id="letterHeading" class="letter-heading">HBD BANG!!</h3>
+      <div class="letter-body">
+        <p>Makasih udah lahir dan menjadi seseorang yang menyenangkan untuk dikenal. Semoga di usia yang baru ini, ada lebih banyak hal baik yang datang menghampirimu. Semoga langkahmu selalu dimudahkan, hatimu tetap lapang, dan apa pun yang sedang kamu usahakan bisa menemukan jalannya.</p>
+        <p>Jangan terlalu keras sama diri sendiri, ya. Semoga kamu selalu punya alasan untuk tersenyum, bahkan di hari-hari yang tidak berjalan sesuai harapan.</p>
+        <p>Senang rasanya semesta mempertemukan kita. Aku harap, hal-hal baik selalu punya jalan untuk sampai kepadamu. Semoga apa pun yang sedang tumbuh dalam dirimu, kelak bisa mekar dengan indah.</p>
+        <p>Happy birthday. Take care of yourself, always. 🤍</p>
+      </div>
+      <div class="letter-footer">
+        <span class="letter-stamp">UNTUK ANDY KUNTJORO #27</span>
+        <button id="toStep4Btn" class="btn btn-primary" type="button">Lanjut Main</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- Pop-up Modal Menang Mini-Game (Halaman 4) -->
+  <div id="winModalOverlay" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="winHeading">
+    <div class="win-modal">
+      <div class="win-badge">SKOR 5 / 5 TERCAPAI</div>
+      <h2 id="winHeading">Waktunya tiup kue ulang tahun! 🎉</h2>
+      <button id="toStep5Btn" class="btn btn-gold" type="button">Tiup Lilin</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
