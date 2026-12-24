@@ -53,9 +53,8 @@ body {
   position: relative;
   min-height: 100dvh;
   background:
-    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(30, 115, 255, 0.32), transparent 65%),
-    radial-gradient(ellipse 65% 45% at 85% 90%, rgba(245, 197, 66, 0.08), transparent 60%),
-    linear-gradient(175deg, #07152a 0%, #0b1e3b 48%, #061224 100%);
+    linear-gradient(180deg, rgba(115, 190, 234, 0.78) 0%, rgba(190, 224, 238, 0.42) 22%, transparent 46%),
+    linear-gradient(175deg, #86b8d3 0%, #d8edf3 38%, #d19a52 39%, #b97938 100%);
 }
 
 /* Subtle diagonal jersey stripe accent (texture without busy grids) */
@@ -70,21 +69,14 @@ body {
 .jersey-backdrop::before {
   content: "";
   position: absolute;
-  top: -20%;
-  left: -15%;
-  width: 55%;
-  height: 150%;
-  background: linear-gradient(
-    115deg,
-    transparent 0%,
-    rgba(30, 115, 255, 0.07) 40%,
-    rgba(248, 250, 252, 0.03) 44%,
-    transparent 48%,
-    transparent 52%,
-    rgba(245, 197, 66, 0.04) 55%,
-    transparent 60%
-  );
-  transform: rotate(-8deg);
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 54%;
+  background:
+    radial-gradient(ellipse 8px 5px at 12% 46%, rgba(255, 255, 255, 0.9) 0 45%, transparent 48%) 0 0 / 80px 42px,
+    radial-gradient(ellipse 10px 6px at 82% 38%, rgba(255, 255, 255, 0.72) 0 45%, transparent 48%) 0 0 / 100px 48px,
+    linear-gradient(180deg, rgba(83, 159, 205, 0.45), rgba(220, 236, 236, 0.12));
 }
 
 .jersey-backdrop::after {
@@ -93,8 +85,14 @@ body {
   bottom: 0;
   left: 0;
   right: 0;
-  height: 180px;
-  background: linear-gradient(to top, rgba(3, 10, 22, 0.8), transparent);
+  height: 46%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 11.5%, rgba(117, 78, 43, 0.16) 11.5% 12.1%),
+    linear-gradient(90deg, transparent 0 49.7%, rgba(255, 255, 255, 0.7) 49.7% 50.3%, transparent 50.3%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.08) 0 2px, transparent 2px 38px),
+    linear-gradient(150deg, #b9874d 0%, #d2ad72 48%, #a97743 100%);
+  clip-path: polygon(0 18%, 100% 0, 100% 100%, 0 100%);
+  box-shadow: inset 0 20px 30px rgba(78, 49, 24, 0.12);
 }
 
 /* Fullscreen FX canvas (petals, confetti) */
@@ -440,10 +438,109 @@ body {
   max-width: 660px;
 }
 
+.court-greeting {
+  position: relative;
+  width: min(720px, 92vw);
+  height: 190px;
+  margin-top: 18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.court-greeting-character {
+  position: absolute;
+  left: 18%;
+  bottom: -24px;
+  width: clamp(150px, 24vw, 220px);
+  height: 205px;
+  overflow: hidden;
+  filter: drop-shadow(0 14px 18px rgba(43, 37, 27, 0.28));
+  z-index: 2;
+}
+
+.court-greeting-character::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 12%;
+  bottom: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(55, 42, 28, 0.22);
+  filter: blur(7px);
+  z-index: -1;
+}
+
+.court-greeting-character img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border-radius: 100px 100px 14px 14px;
+  border: 3px solid rgba(255, 255, 255, 0.72);
+  background: rgba(136, 190, 216, 0.35);
+}
+
+.speech-bubble {
+  position: absolute;
+  left: calc(18% + clamp(145px, 22vw, 210px));
+  bottom: 132px;
+  z-index: 4;
+  min-width: 150px;
+  padding: 14px 18px;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  border-radius: 18px 18px 18px 5px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #1b3557;
+  box-shadow: 0 12px 28px rgba(52, 65, 72, 0.18);
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 3vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  animation: greetingPop 0.6s 0.35s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+
+.speech-bubble::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  bottom: -12px;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border-left: 2px solid rgba(255, 255, 255, 0.92);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+@keyframes greetingPop {
+  from { opacity: 0; transform: translateY(10px) scale(0.75); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 @media (max-width: 680px) {
   .char-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
+  }
+
+  .court-greeting {
+    height: 150px;
+    margin-top: 10px;
+  }
+
+  .court-greeting-character {
+    left: 8%;
+    bottom: -24px;
+    width: 138px;
+    height: 168px;
+  }
+
+  .speech-bubble {
+    left: calc(8% + 128px);
+    bottom: 104px;
+    min-width: 128px;
+    padding: 11px 13px;
   }
 }
 

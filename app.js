@@ -423,6 +423,7 @@
   const charCards = Array.from(document.querySelectorAll('.char-card'));
   const jerseyReveal = $('jerseyReveal');
   const jerseyImg = $('jerseyImg');
+  const greetingCharacter = $('greetingCharacter');
   const jerseyRole = $('jerseyRole');
   const toStep2Btn = $('toStep2Btn');
 
@@ -438,6 +439,8 @@
       charCards.forEach((c) => c.classList.toggle('selected', c === card));
       jerseyImg.src = chosen.img;
       jerseyImg.alt = chosen.role;
+      greetingCharacter.src = chosen.img;
+      greetingCharacter.alt = `${chosen.role} menyapa Andy`;
       jerseyRole.textContent = `${chosen.role} • ${chosen.tag}`;
 
       jerseyReveal.classList.remove('hidden', 'reveal-anim');
