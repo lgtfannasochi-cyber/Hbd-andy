@@ -187,6 +187,9 @@
   let toastTimer = null;
   let noteStep = 0;
 
+  bgMusic.loop = true;
+  bgMusic.volume = 0.55;
+
   // Soft warm birthday music-box chord & melody notes (Hz)
   const melody = [
     392.0, 392.0, 440.0, 392.0, 523.25, 493.88,
@@ -362,6 +365,7 @@
     // Try silent autoplay first (works if browser permits it)
     const hasSrc = bgMusic.querySelector('source')?.getAttribute('src');
     if (hasSrc) {
+      bgMusic.load();
       bgMusic.play()
         .then(() => {
           state.usingFallbackSynth = false;
@@ -384,6 +388,12 @@
   }
 
   initAutoplay();
+
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !userMuted) {
+      bgMusic.play().catch(() => {});
+    }
+  });
 
   /* =========================================================
      Step Router
